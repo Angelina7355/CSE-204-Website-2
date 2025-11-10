@@ -93,16 +93,14 @@ addToListButton.addEventListener("click", () => {
         // create new list item with user's input
         const li = document.createElement("li");
         li.className = "to-do";
-        li.textContent = newToDoItem.value;
 
-        // Insert before the input li
-        todoList.insertBefore(li, inputLi);
-
-        // Insert hr before the input li
-        todoList.insertBefore(document.createElement("hr"), inputLi);
+        // Create a span for the to-do text so that todo and date are siblings
+        const span = document.createElement("span");
+        span.textContent = newToDoItem.value;
+        li.appendChild(span);
 
         // add to do to calendar events if date is provided
-        if (dateConfirmed) {
+        if (dateConfirmed && dateInput.value) {
             const date = new Date(dateInput.value);
             console.log(date);
             window.calendar.addEvent({
@@ -111,12 +109,21 @@ addToListButton.addEventListener("click", () => {
                 allDay: true,
                 color: "#97acc4",
             });
+            const p = document.createElement("p");
+            p.textContent = date.toLocaleDateString();
+            li.appendChild(p);
             todos.push([newToDoItem.value, date]);
             dateInput.value = null;
             addToCalendarButton.innerHTML = "add date";
         } else {
             todos.push([newToDoItem.value, null]);
         }
+
+        // Insert before the input li
+        todoList.insertBefore(li, inputLi);
+
+        // Insert hr before the input li
+        todoList.insertBefore(document.createElement("hr"), inputLi);
 
         // clear user input
         newToDoItem.value = "";

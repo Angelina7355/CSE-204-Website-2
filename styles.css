@@ -4,6 +4,7 @@
     --to-do-background: #97acc4;
     --calendar-background: #dc9d93;
     --to-do-text: #3c4750;
+    --to-do-date-text: #5d6d7b;
 }
 
 * {
@@ -71,6 +72,19 @@ li {
     font-size: 1.5em;
     color: var(--to-do-text);
     line-height: 2em;
+}
+
+li.todo {
+    display: flex;
+    flex-wrap: nowrap;
+    font-size: 1.5em;
+    color: var(--to-do-text);
+    line-height: 2em;
+}
+
+li p {
+    font-size: 0.5em;
+    color: var(--to-do-date-text);
 }
 
 hr {
@@ -143,7 +157,8 @@ h2 {
     background-color: var(--off-white);
 }
 
-button:disabled, button:disabled:hover {
+button:disabled,
+button:disabled:hover {
     cursor: not-allowed;
     background-color: lightgrey;
     border: solid 2px lightgrey;
